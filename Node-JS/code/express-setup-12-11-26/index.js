@@ -9,21 +9,30 @@ const app = express();
 // req body --> usko read ker parahy hain..
 app.use(express.json())
 app.use(morgan("tiny"))
-app.use((req, res, next) => {
-    // console.log(req);
+// app.use(cors())
+
+// app.use((req, res, next) => {
+//     // console.log(req);
     
-    console.log("mera pehla middleware -->")
-    next()
-})
+//     console.log("mera pehla middleware -->")
+//     next()
+// })
+
+
+// app.use((req, res, next) => {
+//     // console.log(req);
+//     // req.requestTime = new Date();
+//     console.log("mera doosra middleware hai-->")
+//     next()
+// })
 
 
 app.use((req, res, next) => {
-    // console.log(req);
-    // req.requestTime = new Date();
-    console.log("mera doosra middleware hai-->")
-    next()
+    
+   console.log("mera middleware -->");
+   next()
+   
 })
-
 
 
 // database 
