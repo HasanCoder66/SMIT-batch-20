@@ -1,11 +1,12 @@
 import express from 'express'
-import { getAllUsers } from '../controllers/userController.js'
+import { getAllUsers , updateUser } from '../controllers/userController.js'
 
 
 
 const userRoutes = express.Router()
 
 
-userRoutes.get("/", getAllUsers)
+userRoutes.get("/", getAllUsers) 
+userRoutes.put("/", updateUser) 
 
 export default userRoutes

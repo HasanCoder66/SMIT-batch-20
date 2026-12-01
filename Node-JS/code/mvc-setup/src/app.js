@@ -9,10 +9,10 @@ const PORT = process.env.PORT || 5500;
 dotenv.config()
 
 app.use(express.json());
-app.use((req, res, next) => {
-    console.log("mera middleware chl raha haii..");
-    next()
-})
+// app.use((req, res, next) => {
+//     console.log("mera middleware chl raha haii..");
+//     next()
+// })
 
 app.get("/api/health", (req, res) => {
     res.status(200).json({
