@@ -30,7 +30,14 @@ const userSchema = new mongoose.Schema(
         type:Boolean,
         default:false
     },
-    age:Number
+    age:Number,
+    forForgotPassword:{
+        type:String
+    },
+    forgotPassword:{
+        type:String
+    },
+    about:String
     
 }, {timestamps:true}
 )

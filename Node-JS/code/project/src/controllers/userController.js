@@ -3,6 +3,8 @@ import User from '../models/user.js'
 import bcrypt from 'bcryptjs'
 import { v4 as uuidv4, v7 as uuidv7 } from 'uuid';
 import {sendEmailOTP} from '../service/sendEmail.js'
+import jwt from 'jsonwebtoken'
+
 
 const signup = async (req, res, next) => {
 
@@ -54,4 +56,37 @@ const signup = async (req, res, next) => {
 }
 
 
-export {signup}
+// const updateUser = async (req, res, next) => {
+//     try {
+//         const updateDetails = req.body;
+//         const token =req.headers.authorization && req.headers.authorization.split(" ")[1]
+
+//         if(!token){
+//             throw new Error("no token provided")
+//         }
+
+//         var decodedUser = jwt.verify(token, process.env.JWT_SECRET);
+
+    
+//         const updateUser = await User.findByIdAndUpdate(decodedUser.id, updateDetails)
+
+
+//         successResponse(200, true, "updated user successfully", undefined, null, res)
+//     } catch (error) {
+//         next(error.message)
+//     }
+// }
+const updateUser = async (req, res, next) => {
+    try {
+        const updateDetails = req.body;
+    
+        const updateUser = await User.findByIdAndUpdate(req.user.id, updateDetails)
+
+
+        successResponse(200, true, "updated user successfully", undefined, null, res)
+    } catch (error) {
+        next(error.message)
+    }
+}
+
+export {signup, updateUser}
