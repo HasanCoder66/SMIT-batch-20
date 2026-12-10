@@ -16,6 +16,10 @@ const login = async (req, res, next) => {
 
     let user = await User.findOne({ email: email });
 
+     if(!user){
+    throw new Error("user not found")
+ }
+ 
     const isMatchedPassword = await bcrypt.compare(password, user.password);
 
     console.log("is password true --> ?>",isMatchedPassword)
@@ -28,7 +32,7 @@ const login = async (req, res, next) => {
       token = jwt.sign(
         { id: user._id, email: user.email },
         process.env.JWT_SECRET,
-        { expiresIn: 1 * 60 },
+        { expiresIn: 60 * 60 },
       );
     }
 

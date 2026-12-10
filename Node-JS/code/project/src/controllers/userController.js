@@ -89,4 +89,39 @@ const updateUser = async (req, res, next) => {
     }
 }
 
-export {signup, updateUser}
+
+
+const deleteUser = async (req, res, next) => {
+    try {
+    const currentUser = req.user;
+
+    // console.log(currentUser);
+    await User.findByIdAndDelete(currentUser.id)
+    
+
+        successResponse(200, true, "deleted user successfully", undefined, null, res)
+    } catch (error) {
+        next(error.message)
+    }
+}
+
+
+
+const getMe = async (req, res, next) => {
+    try {
+    const currentUser = req.user;
+
+    // console.log(currentUser);
+ const me = await User.findOne({email : currentUser.email})
+    
+
+ if(!me){
+    throw new Error("user not found")
+ }
+        successResponse(200, true, "my data retrieve successfully", me, null, res)
+    } catch (error) {
+        next(error.message)
+    }
+}
+
+export {signup, updateUser, deleteUser, getMe}

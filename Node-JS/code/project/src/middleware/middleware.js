@@ -1,4 +1,6 @@
 import jwt from 'jsonwebtoken'
+import User from '../models/user.js'
+
 
 const errorMiddleware = (err, req, res, next) => {
 
@@ -34,4 +36,28 @@ const validateUser = (req, res, next) => {
      }
 }
 
-export {errorMiddleware, validateUser}
+
+const adminAuthority = async (req, res, next) => {
+try {
+   const currentUser = req.user
+   const userDetails = await User.findOne({email:currentUser.email});
+
+
+
+   if(userDetails){
+
+      if(userDetails.role !== "admin"){
+         throw new Error("you do not have permissions")
+      }else{
+         next()
+      }
+   }
+
+
+} catch (error) {
+   next(error.message)
+}
+} 
+
+
+export {errorMiddleware, validateUser, adminAuthority}
